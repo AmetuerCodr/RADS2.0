@@ -48,11 +48,10 @@ script/source = "extends Area2D
 func _on_body_entered(body):
 	if body.name == \"Player\":
 		print(\"You Died\")
-		Engine.time_scale = 0.5
+		Engine.time_scale = 0.7
 		body.get_node(\"CollisionShape2D\")
 		timer.start()
 	
-
 
 
 func _on_timer_timeout() -> void:
@@ -61,7 +60,10 @@ func _on_timer_timeout() -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vfnvt"]
-size = Vector2(10, 15)
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88l8e"]
+size = Vector2(10, 4)
 
 [node name="Slime" type="Node2D" unique_id=1035213484]
 script = ExtResource("1_4lf4t")
@@ -71,16 +73,22 @@ position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_vfnvt")
 autoplay = "default"
 frame = 2
-frame_progress = 0.70853645
 
 [node name="killzone" parent="AnimatedSprite2D" unique_id=607056403 instance=ExtResource("2_aiwxb")]
 collision_layer = 4
-collision_mask = 11
 script = SubResource("GDScript_37l80")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/killzone" unique_id=840190150]
-position = Vector2(0, 4.5)
+position = Vector2(0, 9)
 shape = SubResource("RectangleShape2D_vfnvt")
+
+[node name="HitArea" type="Area2D" parent="AnimatedSprite2D" unique_id=1132433620]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Hitbox" type="CollisionShape2D" parent="AnimatedSprite2D/HitArea" unique_id=1310442264]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_88l8e")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1267717534]
 target_position = Vector2(9, 0)
@@ -90,3 +98,5 @@ collision_mask = 13
 target_position = Vector2(-10, 0)
 collision_mask = 9
 collide_with_areas = true
+
+[connection signal="body_entered" from="AnimatedSprite2D/HitArea" to="." method="_on_hit_area_body_entered"]
