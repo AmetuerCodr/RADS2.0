@@ -153,7 +153,7 @@ func _check_stomp() -> void:
 		return
 
 	# Overlap check catches the player on the frame they start falling,
-	# which body_entered misses when they enter the zone while still rising.
+	# which body_entered misses when thedy enter the zone while still rising.
 	for body in stomp_zone.get_overlapping_bodies():
 		var player_body := body as CharacterBody2D
 		if player_body and player_body.name == "Player" and player_body.velocity.y >= 0.0:

@@ -1,46 +1,90 @@
-[gd_scene format=3 uid="uid://bm64imv3oy0xx"]
+[gd_scene load_steps=8 format=3 uid="uid://bm64imv3oy0xx"]
 
-[ext_resource type="FontFile" uid="uid://dpitt42s7ro2t" path="res://Assets/Fonts/bitbybit_ [Font].ttf" id="1_k1gaj"]
-[ext_resource type="Script" uid="uid://d0yhvhsmf067c" path="res://Scripts/playbutton.gd" id="2_hejgs"]
+[ext_resource type="FontFile" uid="uid://dpitt42s7ro2t" path="res://Assets/Fonts/bitbybit_ [Font].ttf" id="1_font"]
+[ext_resource type="Theme" path="res://Assets/Themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://Scripts/ui_button.gd" id="3_button"]
+[ext_resource type="Script" path="res://Scripts/glitch_label.gd" id="4_glitch"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_vfnvt"]
-font = ExtResource("1_k1gaj")
-font_size = 104
+[sub_resource type="Gradient" id="Gradient_vignette"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.16, 0.01, 0.03, 0.5, 0.03, 0.003, 0.01, 0.98)
 
-[node name="Control" type="Control" unique_id=1665610280]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vignette"]
+gradient = SubResource("Gradient_vignette")
+width = 1024
+height = 1024
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("1_font")
+font_size = 120
+font_color = Color(1, 0.211765, 0.301961, 1)
+outline_size = 10
+outline_color = Color(0.152941, 0, 0.0313726, 1)
+shadow_size = 6
+shadow_color = Color(0.6, 0, 0.0784314, 0.55)
+shadow_offset = Vector2(0, 6)
+
+[node name="YouDied" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1614304654]
-layout_mode = 0
-offset_right = 1151.0
-offset_bottom = 647.0
-color = Color(1, 0, 0.24705882, 1)
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0196078, 0.0352941, 1)
 
-[node name="Label" type="Label" parent="ColorRect" unique_id=1189153698]
-layout_mode = 0
-offset_left = 189.0
-offset_top = 122.0
-offset_right = 989.0
-offset_bottom = 349.0
-text = "You Died"
-label_settings = SubResource("LabelSettings_vfnvt")
+[node name="Vignette" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_vignette")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1423775584]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="UI" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Button" type="Button" parent="." unique_id=534878817]
-layout_mode = 0
-offset_left = 414.0
-offset_top = 424.0
-offset_right = 684.0
-offset_bottom = 509.0
-theme_override_font_sizes/font_size = 32
+[node name="Column" type="VBoxContainer" parent="UI"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Title" type="Label" parent="UI/Column"]
+layout_mode = 2
+text = "YOU DIED"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+script = ExtResource("4_glitch")
+
+[node name="PlayAgain" type="Button" parent="UI/Column"]
+custom_minimum_size = Vector2(380, 76)
+layout_mode = 2
 text = "Play Again?"
-script = ExtResource("2_hejgs")
+script = ExtResource("3_button")
+target_scene = "res://Scenes/game.tscn"
+
+[node name="MainMenu" type="Button" parent="UI/Column"]
+custom_minimum_size = Vector2(380, 76)
+layout_mode = 2
+text = "Main Menu"
+script = ExtResource("3_button")
+target_scene = "res://Scenes/menu.tscn"

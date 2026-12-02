@@ -1,48 +1,42 @@
-[gd_scene format=3 uid="uid://cyocpoex6sf6k"]
+[gd_scene load_steps=4 format=3 uid="uid://cyocpoex6sf6k"]
 
-[ext_resource type="FontFile" uid="uid://dpitt42s7ro2t" path="res://Assets/Fonts/bitbybit_ [Font].ttf" id="1_cayip"]
-[ext_resource type="Texture2D" uid="uid://c3cbmu76locad" path="res://Assets/Used Assets/cover.png" id="2_158mb"]
-[ext_resource type="Script" uid="uid://d0yhvhsmf067c" path="res://Scripts/playbutton.gd" id="3_wwsa2"]
+[ext_resource type="Texture2D" uid="uid://c3cbmu76locad" path="res://Assets/Used Assets/cover.png" id="1_cover"]
+[ext_resource type="Theme" path="res://Assets/Themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://Scripts/ui_button.gd" id="3_button"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_jsrd8"]
-font = ExtResource("1_cayip")
-font_size = 104
-
-[node name="menu" type="Control" unique_id=1155956515]
+[node name="Menu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=854415755]
-layout_mode = 0
-offset_right = 1151.0
-offset_bottom = 647.0
-color = Color(3.85046e-06, 0.6407498, 0.4130211, 1)
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cover")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Label" type="Label" parent="ColorRect" unique_id=511510036]
-layout_mode = 0
-offset_left = 167.0
-offset_top = 123.0
-offset_right = 967.0
-offset_bottom = 350.0
-text = "You Died"
-label_settings = SubResource("LabelSettings_jsrd8")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=851327109]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_158mb")
-
-[node name="Button" type="Button" parent="." unique_id=2071436911]
-layout_mode = 0
-offset_left = 430.0
-offset_top = 522.0
-offset_right = 700.0
-offset_bottom = 607.0
-theme_override_font_sizes/font_size = 32
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -150.0
+offset_right = 190.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Start Playing"
-script = ExtResource("3_wwsa2")
+script = ExtResource("3_button")
+target_scene = "res://Scenes/game.tscn"
