@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	if health_bar.value > 0:
-		health_bar.value -= 5
+		health_bar.value -= .05
 		health_changed.emit(health_bar.value)
 	else:
 		get_tree().change_scene_to_file("res://Scenes/youdied.tscn")

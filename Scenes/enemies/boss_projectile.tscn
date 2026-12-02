@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/boss_projectile.gd" id="1_orb"]
+[ext_resource type="Texture2D" uid="uid://br8xi3vvyhano" path="res://Assets/Used Assets/sci-fi platformer - premium/effects/projectiles.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="orb_0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="orb_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="orb_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="orb_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="orb_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("orb_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("orb_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="orb_shape"]
+radius = 6.0
+
+[node name="BossProjectile" type="Area2D"]
+z_index = 2
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_orb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("orb_frames")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("orb_shape")
