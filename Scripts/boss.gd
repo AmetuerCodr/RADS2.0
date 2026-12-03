@@ -20,6 +20,7 @@ const SWOOP_HEIGHT := -6.0
 const HOVER_TIME := 3.2
 const SWOOP_TIME := 4.5
 const BOB := 10.0
+const UI_RANGE := 600.0
 const PROJECTILE := preload("res://Scenes/enemies/boss_projectile.tscn")
 
 @export var max_health: int = 100
@@ -40,8 +41,12 @@ var bob_phase := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: ProgressBar = $UI/BossHealth
+@onready var ui: CanvasLayer = $UI
 @onready var stomp_zone: Area2D = $StompZone
 @onready var hurtbox: Area2D = $Hurtbox
+
+var arena_pos: Vector2
+var awake := false
 
 
 func _ready() -> void:
@@ -55,6 +60,9 @@ func _ready() -> void:
 	health = max_health
 	health_bar.max_value = max_health
 	health_bar.value = health
+	# Arena is anchored to the spawn point, so the bar follows the room, not the flying boss.
+	arena_pos = global_position
+	ui.visible = false
 	sprite.play("idle")
 	_find_player()
 
@@ -63,8 +71,15 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
 
+	if not awake:
+		_wake_if_player_in_arena()
+		return
+
 	if not is_instance_valid(player):
 		_find_player()
+
+	if is_instance_valid(player):
+		ui.visible = player.global_position.distance_to(arena_pos) <= UI_RANGE
 
 	attack_clock = maxf(0.0, attack_clock - delta)
 	stomp_lock = maxf(0.0, stomp_lock - delta)
@@ -94,6 +109,20 @@ func _physics_process(delta: float) -> void:
 
 func _find_player() -> void:
 	player = get_tree().current_scene.find_child("Player", true, false)
+
+
+func _wake_if_player_in_arena() -> void:
+	if not is_instance_valid(player):
+		_find_player()
+	if not is_instance_valid(player):
+		return
+	if player.global_position.distance_to(arena_pos) > UI_RANGE:
+		return
+
+	awake = true
+	ui.visible = true
+	# Boss fights are the one place the passive radiation drain stays off.
+	player.set("drain_paused", true)
 
 
 func _fly(delta: float) -> void:

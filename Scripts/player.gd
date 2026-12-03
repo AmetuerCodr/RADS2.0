@@ -6,6 +6,8 @@ const jump_pad_height: float = -535.0
 const health: int = 100
 const radiation_damage: int = 10
 
+var drain_paused := false
+
 @onready var health_bar = $Healthbar
 @onready var game_manager = %GameManager
 
@@ -53,10 +55,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_timer_timeout() -> void:
-	if health_bar.value > 0:
-		health_bar.value -= .05
+	if not drain_paused and health_bar.value > 0:
+		health_bar.value = maxf(0.0, health_bar.value - 5)
 		health_changed.emit(health_bar.value)
-	else:
+	# Death is checked even while the drain is paused, so boss damage still kills.
+	if health_bar.value <= 0:
 		get_tree().change_scene_to_file("res://Scenes/youdied.tscn")
 
 
