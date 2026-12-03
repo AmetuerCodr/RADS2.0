@@ -44,6 +44,7 @@ var bob_phase := 0.0
 @onready var ui: CanvasLayer = $UI
 @onready var stomp_zone: Area2D = $StompZone
 @onready var hurtbox: Area2D = $Hurtbox
+@onready var fire_sound: AudioStreamPlayer2D = $FireSound
 
 var arena_pos: Vector2
 var awake := false
@@ -168,6 +169,8 @@ func _fire() -> void:
 
 	var origin := global_position + Vector2(0, -30)
 	var aim := (player.global_position - origin).normalized()
+
+	fire_sound.play()
 
 	for spread in [-0.14, 0.0, 0.14]:
 		var orb = PROJECTILE.instantiate()

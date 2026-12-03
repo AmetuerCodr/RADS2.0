@@ -7,9 +7,11 @@ const health: int = 100
 const radiation_damage: int = 10
 
 var drain_paused := false
+var dead := false
 
 @onready var health_bar = $Healthbar
 @onready var game_manager = %GameManager
+
 
 signal health_changed(value: float)
 
@@ -60,7 +62,19 @@ func _on_timer_timeout() -> void:
 		health_changed.emit(health_bar.value)
 	# Death is checked even while the drain is paused, so boss damage still kills.
 	if health_bar.value <= 0:
+		Engine.time_scale = 1.0
 		get_tree().change_scene_to_file("res://Scenes/youdied.tscn")
+
+
+func die() -> void:
+	# Lives on the player (not the hazard) so a stomped/freed enemy can't orphan the death.
+	if dead:
+		return
+	dead = true
+	Engine.time_scale = 0.5
+	await get_tree().create_timer(0.6).timeout
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file("res://Scenes/youdied.tscn")
 
 
 func _handle_healing(health_amount: float) -> void:

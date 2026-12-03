@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kmi010ood05r" path="res://Scripts/medkit.gd" id="1_qwt6g"]
 [ext_resource type="Texture2D" uid="uid://btc2o4hf0udwt" path="res://Assets/Used Assets/pixor-library-sci-medkit-clean-32px-8-sides.png" id="1_v3hca"]
+[ext_resource type="AudioStream" uid="uid://co3atcpgxil2o" path="res://Assets/Used Assets/audio/coin.wav" id="2_sound"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qwt6g"]
 atlas = ExtResource("1_v3hca")
@@ -84,5 +85,8 @@ frame_progress = 0.99306947
 position = Vector2(0.647524, -0.637921)
 rotation = -0.7988365
 shape = SubResource("RectangleShape2D_vfnvt")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sound")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

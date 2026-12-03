@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://idn5pen1huw5" path="res://Assets/Used Assets/sci-fi platformer - premium/traps/fire-traps.png" id="1_7n02m"]
 [ext_resource type="PackedScene" uid="uid://du6o5c5f71dto" path="res://Scenes/killzone.tscn" id="2_mxyvi"]
+[ext_resource type="AudioStream" uid="uid://wkgvn3vjd8py" path="res://Assets/Used Assets/audio/foom_0.wav" id="3_foom"]
+[ext_resource type="Script" uid="uid://d4st7a8b81ey" path="res://Scripts/fire_trap.gd" id="4_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1rdm6"]
 atlas = ExtResource("1_7n02m")
@@ -99,6 +101,7 @@ animations = [{
 size = Vector2(16, 20)
 
 [node name="Fire" type="Node2D" unique_id=562429954]
+script = ExtResource("4_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1813482621]
 sprite_frames = SubResource("SpriteFrames_krfnu")
@@ -109,3 +112,6 @@ frame_progress = 0.24537815
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=507437993]
 shape = SubResource("RectangleShape2D_vfnvt")
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=1603373472]
+stream = ExtResource("3_foom")

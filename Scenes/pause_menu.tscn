@@ -1,0 +1,100 @@
+[gd_scene load_steps=7 format=3 uid="uid://btc5ubyns5j6h"]
+
+[ext_resource type="Script" uid="uid://ds6ovvy14xdoi" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
+[ext_resource type="Theme" path="res://Assets/Themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://dpitt42s7ro2t" path="res://Assets/Fonts/bitbybit_ [Font].ttf" id="3_font"]
+[ext_resource type="Script" path="res://Scripts/glitch_label.gd" id="4_glitch"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("3_font")
+font_size = 72
+font_color = Color(0.45098, 1, 0.619608, 1)
+outline_size = 8
+outline_color = Color(0.0156863, 0.0627451, 0.0392157, 1)
+shadow_size = 12
+shadow_color = Color(0.207843, 0.878431, 0.425, 0.45)
+shadow_offset = Vector2(0, 4)
+
+[node name="Pause Menu" type="Control" unique_id=1374879590]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_emv3i")
+
+[node name="PauseButton" type="Button" parent="." unique_id=1865492077]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -166.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+tooltip_text = "Pause"
+text = "PAUSE"
+
+[node name="Overlay" type="Control" parent="." unique_id=493884857]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Overlay" unique_id=1289623254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0705882, 0.129412, 0.72)
+
+[node name="Center" type="CenterContainer" parent="Overlay" unique_id=2032328989]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Column" type="VBoxContainer" parent="Overlay/Center" unique_id=1471134616]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Title" type="Label" parent="Overlay/Center/Column" unique_id=309874499]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+script = ExtResource("4_glitch")
+
+[node name="Resume" type="Button" parent="Overlay/Center/Column" unique_id=1194915024]
+custom_minimum_size = Vector2(380, 76)
+layout_mode = 2
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Overlay/Center/Column" unique_id=2071513944]
+custom_minimum_size = Vector2(380, 76)
+layout_mode = 2
+text = "Restart"
+
+[node name="Quit" type="Button" parent="Overlay/Center/Column" unique_id=2144042043]
+custom_minimum_size = Vector2(380, 76)
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Overlay/Center/Column/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Overlay/Center/Column/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Overlay/Center/Column/Quit" to="." method="_on_quit_pressed"]

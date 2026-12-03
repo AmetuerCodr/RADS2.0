@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dt04pk2a8mxix"]
+
+[ext_resource type="Script" uid="uid://ch1jrxyraj275" path="res://Scripts/slime.gd" id="1_2131m"]
+[ext_resource type="Texture2D" uid="uid://8oiu1cdbgul8" path="res://Assets/brackeys_platformer_assets/sprites/slime_purple.png" id="2_ncnbv"]
+[ext_resource type="PackedScene" uid="uid://du6o5c5f71dto" path="res://Scenes/killzone.tscn" id="3_rnxd2"]
+[ext_resource type="AudioStream" uid="uid://c6q2suxr5pnu7" path="res://Assets/Used Assets/audio/hurt.wav" id="4_hurt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phaoi"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41nnw"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oevhg"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jj801"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="death_0"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="death_1"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="death_2"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="death_3"]
+atlas = ExtResource("2_ncnbv")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vfnvt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phaoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41nnw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oevhg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jj801")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("death_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_3")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_37l80"]
+script/source = "extends Area2D
+
+@onready var timer: Timer = $Timer
+
+func _on_body_entered(body):
+	if body.name == \"Player\":
+		print(\"You Died\")
+		Engine.time_scale = 0.5
+		body.get_node(\"CollisionShape2D\")
+		timer.start()
+	
+
+
+func _on_timer_timeout() -> void:
+	Engine.time_scale = 1
+	get_tree().change_scene_to_file(\"res://Scenes/youdied.tscn\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfnvt"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88l8e"]
+size = Vector2(10, 4)
+
+[node name="SlimePurple" type="Node2D" unique_id=1035213484]
+script = ExtResource("1_2131m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=309697988]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_vfnvt")
+autoplay = "default"
+frame_progress = 0.505235
+
+[node name="killzone" parent="AnimatedSprite2D" unique_id=607056403 instance=ExtResource("3_rnxd2")]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/killzone" unique_id=840190150]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_vfnvt")
+
+[node name="HitArea" type="Area2D" parent="AnimatedSprite2D" unique_id=1132433620]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Hitbox" type="CollisionShape2D" parent="AnimatedSprite2D/HitArea" unique_id=1310442264]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_88l8e")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_hurt")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1267717534]
+target_position = Vector2(9, 0)
+collision_mask = 13
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=295662689]
+target_position = Vector2(-10, 0)
+collision_mask = 9
+collide_with_areas = true
+
+[connection signal="body_entered" from="AnimatedSprite2D/HitArea" to="." method="_on_hit_area_body_entered"]
