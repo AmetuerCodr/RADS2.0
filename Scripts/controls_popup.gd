@@ -2,7 +2,7 @@ extends Control
 ## Controls overlay shared by the main menu and the pause menu.
 ## Instance it in a menu, then connect any button to open().
 
-const FONT := preload("res://Assets/Fonts/bitbybit_ [Font].ttf")
+const FONT := preload("res://Assets/Fonts/Aileron-Regular.otf")
 
 const CONTROLS_TEXT := """PLAYER CONTROLS
 
@@ -62,14 +62,17 @@ func _build() -> void:
 
 	var label := Label.new()
 	label.text = CONTROLS_TEXT
-	label.custom_minimum_size = Vector2(760, 0)
+	label.custom_minimum_size = Vector2(720, 0)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_override("font", FONT)
-	label.add_theme_font_size_override("font_size", 22)
+	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_constant_override("line_spacing", 10)
 	column.add_child(label)
 
 	_back = Button.new()
 	_back.text = "Back"
 	_back.custom_minimum_size = Vector2(0, 64)
+	_back.add_theme_font_override("font", FONT)
+	_back.add_theme_font_size_override("font_size", 24)
 	_back.pressed.connect(close)
 	column.add_child(_back)
