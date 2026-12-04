@@ -28,7 +28,7 @@ here is a list of improvements I've made to the game since then:
 ## Attribution
 
 ### Music
-### Not Jam Music Pack — Not Jam (CC0 1.0)
+#### Not Jam Music Pack — Not Jam (CC0 1.0)
 https://not-jam.itch.io/not-jam-music-pack
 Tracks used: "Breakbeat Chips", "Chill Menu", "Crashing Out", "Critical Theme",
 "Dark Cavern / Phone Home", "Descend Gameplay", "Drag and Dread Theme",
@@ -38,25 +38,25 @@ Mountain B", "Klepto Linda Titles", "Meltdown Theme", "Pitcher Perfect Theme",
 "Seeing Double", "Switch With Me Theme", "Title Theme / Phone Home",
 "Type Cast Theme", "Untitled Track 01", "Victory Lap"
 
-### Art & Sprites
-### Brackeys Platformer Bundle — Brackeys (CC0 1.0)
+#### Art & Sprites
+#### Brackeys Platformer Bundle — Brackeys (CC0 1.0)
 https://brackeysgames.itch.io/brackeys-platformer-bundle
 Sprites used: knight, green slime, purple slime, world tileset
 Original sprites by analogStudios (https://analogstudios.itch.io) and
 RottingPixels (https://rottingpixels.itch.io)
 
-### Sci-Fi Platformer Asset Pack — Smafu / wrabitart
+#### Sci-Fi Platformer Asset Pack — Smafu / wrabitart
 https://wrabitart.itch.io/sci-fi-platformer-asset-pack
 Used: free-tier player and tileset; premium-tier backgrounds, wall tiles,
 platforms, props, enemies, traps, and projectile effects
 (Free tier non-commercial; premium tier commercial. No resale or redistribution.)
 
-### Side-Scroller Traps — Lite — riekahq
+#### Side-Scroller Traps — Lite — riekahq
 https://riekahq.itch.io/side-scroller-traps-lite
 Used: spikes, spring pad
 (Commercial and personal use allowed. No resale or redistribution.)
 
-### Sci-Fi Lab Starter Pack 16x16 — MarcoPG
+#### Sci-Fi Lab Starter Pack 16x16 — MarcoPG
 https://marcopp.itch.io/sci-fi-lab-starter-pack-16x16-pixel-art
 Used: tileset spritesheet and lab props
 (Commercial use allowed. No resale or redistribution.)
@@ -66,14 +66,14 @@ Used: tileset spritesheet and lab props
 A special thank you to Declan Garvey for helping with Version 1.0 of RADS in Hackclub Haven
 
 ### Fonts
-### Aileron — Sora Sagano / dotcolon (CC0 1.0)
+#### Aileron — Sora Sagano / dotcolon (CC0 1.0)
 https://dotcolon.net/font/aileron/
 
-### bitByBit_ [Font] — Kevin's Mom's House (CC0 1.0)
+#### bitByBit_ [Font] — Kevin's Mom's House (CC0 1.0)
 https://kevins-moms-house.itch.io/bitbybitfont
 
-### Monocraft — Idrees Inc. (SIL Open Font License 1.1)
+#### Monocraft — Idrees Inc. (SIL Open Font License 1.1)
 https://github.com/IdreesInc/Monocraft
 
-### ByteChompGames [Interactive Book 2d](https://github.com/ByteChompGames/GodotInteractiveBook2D/releases/tag/1.01)
-### Dimensional_Portal.png (Pixelnauta)
+#### ByteChompGames [Interactive Book 2d](https://github.com/ByteChompGames/GodotInteractiveBook2D/releases/tag/1.01)
+#### Dimensional_Portal.png (Pixelnauta)
