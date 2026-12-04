@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://btc5ubyns5j6h"]
+[gd_scene load_steps=8 format=3 uid="uid://btc5ubyns5j6h"]
 
 [ext_resource type="Script" uid="uid://ds6ovvy14xdoi" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
 [ext_resource type="Theme" path="res://Assets/Themes/ui_theme.tres" id="2_theme"]
 [ext_resource type="FontFile" uid="uid://dpitt42s7ro2t" path="res://Assets/Fonts/bitbybit_ [Font].ttf" id="3_font"]
 [ext_resource type="Script" path="res://Scripts/glitch_label.gd" id="4_glitch"]
+[ext_resource type="Script" path="res://Scripts/controls_popup.gd" id="5_controls"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("3_font")
@@ -84,6 +85,11 @@ custom_minimum_size = Vector2(380, 76)
 layout_mode = 2
 text = "Resume"
 
+[node name="Controls" type="Button" parent="Overlay/Center/Column"]
+custom_minimum_size = Vector2(380, 76)
+layout_mode = 2
+text = "Controls"
+
 [node name="Restart" type="Button" parent="Overlay/Center/Column" unique_id=2071513944]
 custom_minimum_size = Vector2(380, 76)
 layout_mode = 2
@@ -94,7 +100,18 @@ custom_minimum_size = Vector2(380, 76)
 layout_mode = 2
 text = "Quit"
 
+[node name="ControlsMenu" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_controls")
+
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_pressed"]
 [connection signal="pressed" from="Overlay/Center/Column/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Overlay/Center/Column/Controls" to="ControlsMenu" method="open"]
 [connection signal="pressed" from="Overlay/Center/Column/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="Overlay/Center/Column/Quit" to="." method="_on_quit_pressed"]

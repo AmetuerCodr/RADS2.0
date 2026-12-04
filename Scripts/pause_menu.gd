@@ -3,6 +3,7 @@ extends Control
 @onready var overlay: Control = $Overlay
 @onready var pause_button: Button = $PauseButton
 @onready var resume_button: Button = $Overlay/Center/Column/Resume
+@onready var controls_menu: Control = $ControlsMenu
 
 
 func _ready() -> void:
@@ -12,6 +13,7 @@ func _ready() -> void:
 
 func resume() -> void:
 	get_tree().paused = false
+	controls_menu.close()
 	overlay.visible = false
 	pause_button.visible = true
 
