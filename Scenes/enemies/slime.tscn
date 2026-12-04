@@ -106,6 +106,7 @@ shape = SubResource("RectangleShape2D_88l8e")
 
 [node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=935353609]
 stream = ExtResource("3_hurt")
+volume_db = 6.0
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1267717534]
 target_position = Vector2(9, 0)
