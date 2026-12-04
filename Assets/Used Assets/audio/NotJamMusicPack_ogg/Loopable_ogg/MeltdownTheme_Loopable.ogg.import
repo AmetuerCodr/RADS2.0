@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cby48i0jxa8q3"
+path="res://.godot/imported/MeltdownTheme_Loopable.ogg-b50706733fba71d7eedbed8b630cff6c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Loopable_ogg/MeltdownTheme_Loopable.ogg"
+dest_files=["res://.godot/imported/MeltdownTheme_Loopable.ogg-b50706733fba71d7eedbed8b630cff6c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

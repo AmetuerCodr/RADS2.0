@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b03jwamjqjy7g"
+path="res://.godot/imported/KleptoLindaCavernsA_Loopable.ogg-7790f62d38002b15d944dc40ea12ca85.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Loopable_ogg/KleptoLindaCavernsA_Loopable.ogg"
+dest_files=["res://.godot/imported/KleptoLindaCavernsA_Loopable.ogg-7790f62d38002b15d944dc40ea12ca85.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,10 @@
+Not Jam Music Pack
+Author: Not Jam (https://not-jam.itch.io)
+License: CC0 1.0 Universal (public domain, attribution not required)
+Source: https://not-jam.itch.io/not-jam-music-pack
+Version: 1.6.0 (2024-06-15)
+
+Standalone_ogg/  full tracks
+Loopable_ogg/    loop-ready edits of the same tracks
+
+CriticalTheme.wav in the parent folder is the original track this pack was found from.

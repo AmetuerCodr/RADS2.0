@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chn7106vlyttb"
+path="res://.godot/imported/TitleTheme_PhoneHome.ogg-f2821203ef525514045fe12bfd1ff3dd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Standalone_ogg/TitleTheme_PhoneHome.ogg"
+dest_files=["res://.godot/imported/TitleTheme_PhoneHome.ogg-f2821203ef525514045fe12bfd1ff3dd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

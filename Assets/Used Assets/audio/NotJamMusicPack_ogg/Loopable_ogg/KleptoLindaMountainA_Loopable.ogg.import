@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://oepyjaayu1nr"
+path="res://.godot/imported/KleptoLindaMountainA_Loopable.ogg-fad815cd45336de965b88fa186e542cb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Loopable_ogg/KleptoLindaMountainA_Loopable.ogg"
+dest_files=["res://.godot/imported/KleptoLindaMountainA_Loopable.ogg-fad815cd45336de965b88fa186e542cb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

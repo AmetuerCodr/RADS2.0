@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://5835nhp4dnb3"
+path="res://.godot/imported/PitcherPerfectTheme_Loopable.ogg-2dedbe131ac158f2e8986ac9530eaf7c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Loopable_ogg/PitcherPerfectTheme_Loopable.ogg"
+dest_files=["res://.godot/imported/PitcherPerfectTheme_Loopable.ogg-2dedbe131ac158f2e8986ac9530eaf7c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

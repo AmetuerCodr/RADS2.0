@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cfpypgsm0oqw1"
+path="res://.godot/imported/DragAndDreadTheme_Loopable.ogg-5a26c477d63d7ca0c16330af7551bf9b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Loopable_ogg/DragAndDreadTheme_Loopable.ogg"
+dest_files=["res://.godot/imported/DragAndDreadTheme_Loopable.ogg-5a26c477d63d7ca0c16330af7551bf9b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

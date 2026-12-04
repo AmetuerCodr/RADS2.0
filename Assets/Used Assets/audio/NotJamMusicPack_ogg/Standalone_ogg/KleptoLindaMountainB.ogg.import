@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d2ca6b4arcw4x"
+path="res://.godot/imported/KleptoLindaMountainB.ogg-1853c9e32ee51c7b63151db1be12f059.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Standalone_ogg/KleptoLindaMountainB.ogg"
+dest_files=["res://.godot/imported/KleptoLindaMountainB.ogg-1853c9e32ee51c7b63151db1be12f059.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

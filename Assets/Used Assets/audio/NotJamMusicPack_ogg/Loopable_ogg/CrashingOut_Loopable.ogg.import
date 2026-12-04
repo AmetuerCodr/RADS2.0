@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://degcljidkbbnu"
+path="res://.godot/imported/CrashingOut_Loopable.ogg-4a98bc9625d326a554ca39c098e04c6e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Loopable_ogg/CrashingOut_Loopable.ogg"
+dest_files=["res://.godot/imported/CrashingOut_Loopable.ogg-4a98bc9625d326a554ca39c098e04c6e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

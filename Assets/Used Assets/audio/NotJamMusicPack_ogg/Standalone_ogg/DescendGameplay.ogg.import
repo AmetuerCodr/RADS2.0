@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://suewuxe5886y"
+path="res://.godot/imported/DescendGameplay.ogg-378cb41e1033978bf2c59a1cd717c90b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Used Assets/audio/NotJamMusicPack_ogg/Standalone_ogg/DescendGameplay.ogg"
+dest_files=["res://.godot/imported/DescendGameplay.ogg-378cb41e1033978bf2c59a1cd717c90b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
