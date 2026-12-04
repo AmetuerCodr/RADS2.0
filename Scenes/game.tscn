@@ -2467,7 +2467,7 @@ collision_mask = 5
 [node name="InteractiveBook2D" parent="." unique_id=1476318673 instance=ExtResource("46_book")]
 position = Vector2(-216, -541)
 scale = Vector2(0.5, 0.5)
-pages = Array[String](["90 days since I've seen the sun; 100 since the attacks started. There were 9 of us in this bunker. They had to leave, see if their famillies were okay....", "None of 'em came back. I'm running low on options, supplies and energy... but I know the moment I walk out that door the radiation from the fallout will eat away at me.", "What choice do I have? Those Monsters will find me eventually anyway. I have to get to Zaun: where hte other survivors are. It's the only place where the fallout didn't reach.", "I've got a far and dangerous journey ahead of me...  better get going.
+pages = Array[String](["90 days since I've seen the sun; 100 since the attacks started. There were 9 of us in this bunker. They had to leave, see if their famillies were okay....", "None of 'em came back. I'm running low on options, supplies and energy... but I know the moment I walk out that door the radiation from the fallout will eat away at me.", "What choice do I have? Those Monsters will find me eventually anyway. I have to get to Zaun: where the other survivors are. It's the only place where the fallout didn't reach.", "I've got a far and dangerous journey ahead of me...  better get going.
 
 Oh and one more thing....", "PLAYER CONTROLS:
 A -> Left | D - Right | Space Bar -> Jump
@@ -2633,13 +2633,43 @@ theme_override_font_sizes/font_size = 8
 text = "Stomp on the Boss's Head!"
 
 [node name="Label6" type="Label" parent="." unique_id=1384802190]
-offset_left = -246.0
-offset_top = -566.0
-offset_right = -53.0
-offset_bottom = -543.0
+offset_left = -247.0
+offset_top = -518.0
+offset_right = -169.0
+offset_bottom = -497.0
 theme_override_fonts/font = ExtResource("25_22asu")
 theme_override_font_sizes/font_size = 8
-text = "Your Journal"
+text = "Click to Read
+Your Journal"
+
+[node name="Arrow" type="Label" parent="." unique_id=849515839]
+offset_left = 4710.0
+offset_top = -611.2327
+offset_right = 4903.0
+offset_bottom = -588.2327
+theme_override_fonts/font = ExtResource("25_22asu")
+theme_override_font_sizes/font_size = 8
+text = "--->"
+
+[node name="Arrow2" type="Label" parent="." unique_id=1217237198]
+offset_left = 4723.9995
+offset_top = -626.23267
+offset_right = 4916.9995
+offset_bottom = -603.23267
+rotation = 0.15219809
+theme_override_fonts/font = ExtResource("25_22asu")
+theme_override_font_sizes/font_size = 8
+text = "--->"
+
+[node name="Arrow3" type="Label" parent="." unique_id=1540624815]
+offset_left = 4721.0
+offset_top = -596.2327
+offset_right = 4914.0
+offset_bottom = -573.2327
+rotation = -0.17060508
+theme_override_fonts/font = ExtResource("25_22asu")
+theme_override_font_sizes/font_size = 8
+text = "--->"
 
 [node name="Label2" type="Label" parent="." unique_id=1158112856]
 offset_left = -136.0

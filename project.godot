@@ -17,7 +17,7 @@ general/updates_per_second=100
 config/name="RADS"
 run/main_scene="uid://cyocpoex6sf6k"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://icon.png"
 
 [display]
 

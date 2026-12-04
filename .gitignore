@@ -1,6 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+/out/
 
 # Licensed assets — not redistributable
 Assets/Used Assets/sci-fi platformer - premium/
