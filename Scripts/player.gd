@@ -6,7 +6,7 @@ const jump_pad_height: float = -535.0
 const health: int = 100
 const radiation_damage: int = 10
 
-var drain_paused := false
+var drain_paused := true
 var dead := false
 
 @onready var health_bar = $Healthbar

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://tl8qb3ybl4qs"]
+
+[ext_resource type="Script" uid="uid://cb2b000x5tt2j" path="res://Scenes/start_wall.gd" id="1_hvms3"]
+[ext_resource type="AudioStream" uid="uid://cgqf3xra8j7co" path="res://Assets/Used Assets/audio/CriticalTheme.wav" id="2_iq84m"]
+[ext_resource type="Script" uid="uid://cfa2plainp54m" path="res://Scenes/music.gd" id="3_r32fh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(4.5, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(8, 65)
+
+[node name="StartWall" type="StaticBody2D" unique_id=847831263]
+script = ExtResource("1_hvms3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1636329036]
+position = Vector2(-0.25, -3.5)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1525131679]
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=450979206]
+position = Vector2(-6, -3.5)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=469045670]
+stream = ExtResource("2_iq84m")
+volume_db = -0.619
+script = ExtResource("3_r32fh")
+
+[connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]
