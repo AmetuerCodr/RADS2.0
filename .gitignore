@@ -1,3 +1,29 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Licensed assets — not redistributable
+Assets/Used Assets/sci-fi platformer - premium/
+Assets/Used Assets/sci-fi platformer - free/
+Assets/Sprites-Tilemaps/Sci-Fi Starter Pack - 16x16 Pixel Art/
+Assets/Sprites-Tilemaps/side-scroller-traps-lite/
+Assets/Bounce Sounds/
+Assets/Used Assets/book/
+Assets/Used Assets/audio/coin.wav*
+Assets/Used Assets/audio/hurt.wav*
+Assets/Used Assets/audio/jump.wav*
+Assets/Used Assets/audio/foom_0.wav*
+Assets/Used Assets/checkpoint_*
+Assets/Used Assets/coin_spin_strip.png*
+Assets/Used Assets/crumble_*
+Assets/Used Assets/saw_16_strip.png*
+Assets/Used Assets/spring_bounce_strip.png*
+Assets/Used Assets/side-scroller-traps-lite-sheet.png*
+Assets/Used Assets/spikes_*
+Assets/Used Assets/rail_*
+Assets/Used Assets/tile_long.png*
+Assets/Used Assets/Prop_*.png*
+Assets/Used Assets/Tileset_Spritesheet.png*
+Assets/Used Assets/industrial.v2.png*
+Assets/Used Assets/Dimensional_Portal.png*
+Assets/Used Assets/pixor-library-*.png*
