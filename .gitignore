@@ -30,3 +30,6 @@ Assets/Used Assets/pixor-library-*.png*
 
 # Build output (web export bundles licensed assets)
 out/
+
+# macOS Finder metadata
+.DS_Store
