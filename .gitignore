@@ -27,3 +27,6 @@ Assets/Used Assets/Tileset_Spritesheet.png*
 Assets/Used Assets/industrial.v2.png*
 Assets/Used Assets/Dimensional_Portal.png*
 Assets/Used Assets/pixor-library-*.png*
+
+# Build output (web export bundles licensed assets)
+out/
