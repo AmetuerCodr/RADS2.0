@@ -2746,7 +2746,7 @@ position = Vector2(259, -116)
 position = Vector2(1080, -532)
 
 [node name="Medkit" parent="StaticBody2D3" unique_id=353251246 instance=ExtResource("23_vm72l")]
-position = Vector2(605, 47)
+position = Vector2(568, -209)
 
 [node name="Spike11" parent="." unique_id=1767024276 instance=ExtResource("13_rfjv2")]
 position = Vector2(1938, -627)
@@ -2839,7 +2839,7 @@ position = Vector2(3490, -531)
 position = Vector2(1564, -747)
 
 [node name="Enemy Only Wall15" parent="." unique_id=678789937 instance=ExtResource("31_8m3t6")]
-position = Vector2(1653, -748)
+position = Vector2(1636, -748)
 
 [node name="SlimePurple2" parent="." unique_id=1992585013 instance=ExtResource("40_bwj6o")]
 position = Vector2(512, -789)
