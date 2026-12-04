@@ -243,6 +243,7 @@ func _take_damage(amount: int) -> void:
 func _die() -> void:
 	state = State.DEAD
 	defeated.emit()
+	$DeathSound.play()
 	stomp_zone.set_deferred("monitoring", false)
 	hurtbox.set_deferred("monitoring", false)
 	set_physics_process(false)

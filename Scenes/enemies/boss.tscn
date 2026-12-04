@@ -130,6 +130,10 @@ shape = SubResource("hurt_shape")
 [node name="FireSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_fire")
 
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_fire")
+volume_db = 3.0
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=1672040469]
 layer = 10
 
